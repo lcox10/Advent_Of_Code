@@ -15,6 +15,8 @@ struct Raw* FileToRaw(char* fName)
 
     fread(arr, sizeof(char), fileSize, fptr);
 
+    fclose(fptr);
+
     struct Raw* raw;
 
     raw = CreateRaw(arr, fileSize);
