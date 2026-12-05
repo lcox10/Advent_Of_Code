@@ -1,3 +1,3 @@
 #include "./inputs/inputs.c" 
 
-extern char* dayOnePath;
+extern char* paths[];

@@ -13,20 +13,31 @@ int main()
     int result;
 
     clock_t start, end, diff;
+    int usec, totalTime;
 
-    start = clock();
+    totalTime = 0;
 
-    result = DayOne(dayOnePath, dayOneA, dayOneB);
+    for (int dayIndex = 0; dayIndex < dayCount; dayIndex++)
+    {
+        start = clock();
 
-    end = clock();
+        result = days[dayIndex](paths[dayIndex], answers[dayIndex * 2], answers[(dayIndex * 2) + 1]);
 
-    diff = end - start;
+        end = clock();
 
-    int usec = diff * 1000000 / CLOCKS_PER_SEC;
+        diff = end - start;
 
-    result ? printf("Day one was correct!\n") : printf("Day one was not correct :(\n");
+        usec = diff * 1000000 / CLOCKS_PER_SEC;
 
-    printf("Day one took %d milliseconds and %d microseconds\n", usec / 1000, usec % 1000);
+        totalTime += usec;
+
+        result ? printf("Day one was correct!\n") : printf("Day one was not correct :(\n");
+
+        printf("Day one took %d milliseconds and %d microseconds\n", usec / 1000, usec % 1000);
+    }
+
+    printf("\nTotal time taken = %d seconds, %d milliseconds and %d microseconds\n", 
+    totalTime / 1000000, totalTime / 1000, totalTime % 1000);
 
     return 0;
 }

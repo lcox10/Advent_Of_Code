@@ -1,1 +1,1 @@
-char* dayOnePath = "./inputs/day_one_input.txt";
+char* paths[] = {"./inputs/day_one_input.txt"};
